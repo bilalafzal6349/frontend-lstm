@@ -9,19 +9,14 @@ const TeamFooter = () => {
       image: "/billal.jpeg",
     },
     {
-      name: "Anas Tahir",
+      name: "Muhammad Umer javed",
       role: "Team Member",
       image: "/anast.jpeg",
     },
     {
-      name: "Ans Arshad",
+      name: "M Awais khan",
       role: "Team Member",
       image: "/annss.jpeg",
-    },
-    {
-      name: "M Mubashir ",
-      role: "Team Member",
-      image: "/mubashir.jpeg",
     },
   ];
 
@@ -31,7 +26,7 @@ const TeamFooter = () => {
         <h2 className="text-3xl font-bold text-center text-white mb-12">
           Powered By
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {team.map((member, index) => (
             <Card
               key={index}

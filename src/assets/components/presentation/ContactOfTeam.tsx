@@ -16,7 +16,7 @@ const ContactOfTeam = () => {
     },
 
     {
-      name: "M. Ans Arshad",
+      name: "M Umer Javed",
       role: "Senior Artificial Intelligence Engineer",
       image: "/annss.jpeg",
       email: "ansarshad059@gmail.com",
@@ -25,22 +25,13 @@ const ContactOfTeam = () => {
       github: "https://github.com/rannss",
     },
     {
-      name: "Anas Tahir",
+      name: "M Awais Khan",
       role: "MLOps Engineer",
       image: "/WhatsApp Image 2025-05-13 at 1.42.13 PM.jpeg",
       email: "tahiranas987@gamil.com",
       phone: "+92 3216967893",
       linkedin: "alex-martinez-ai",
       github: "cheena g",
-    },
-    {
-      name: " Mubashir ",
-      role: "AI Engineer and Research Specialist",
-      image: "/mubashir.jpeg",
-      email: "mubashir420@gmail.com",
-      phone: "03180414677",
-      linkedin: "cheena g",
-      github: "etaylor-ml",
     },
   ];
 
@@ -50,7 +41,7 @@ const ContactOfTeam = () => {
         <h2 className="text-3xl sm:text-4xl font-bold text-center text-white mb-12">
           Contact Our Team
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {team.map((member, index) => (
             <Card
               key={index}
