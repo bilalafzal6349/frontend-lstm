@@ -1,54 +1,126 @@
-# React + TypeScript + Vite
+# LSTM Neural Networks - Word Predictor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React + TypeScript application for word prediction using LSTM neural networks, integrated with Gemini API.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🚀 Real-time word prediction
+- 🎨 Modern UI with Tailwind CSS
+- ⚡ Built with Vite for fast development
+- 🔄 Auto-prediction as you type
+- 📱 Responsive design
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- Node.js 20 or higher
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/yourusername/LSTM-Neural-Networks.git
+cd LSTM-Neural-Networks
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+2. Install dependencies:
+```bash
+npm install
 ```
+
+3. Create a `.env` file in the root directory:
+```env
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+4. Start the development server:
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:8080`
+
+## Building for Production
+
+```bash
+npm run build
+```
+
+For GitHub Pages deployment:
+```bash
+npm run build:gh-pages
+```
+
+## Deployment to GitHub Pages
+
+This project is configured for automatic deployment to GitHub Pages using GitHub Actions.
+
+### Setup Instructions
+
+1. **Enable GitHub Pages in your repository:**
+   - Go to your repository on GitHub
+   - Navigate to **Settings** → **Pages**
+   - Under "Source", select **GitHub Actions**
+
+2. **Push your code:**
+   - The workflow will automatically deploy when you push to `main` or `master` branch
+   - Or manually trigger it from **Actions** tab → **Deploy to GitHub Pages** → **Run workflow**
+
+3. **Your site will be available at:**
+   ```
+   https://yourusername.github.io/LSTM-Neural-Networks/
+   ```
+
+### Manual Deployment
+
+If you prefer to deploy manually:
+
+```bash
+# Build for GitHub Pages
+npm run build:gh-pages
+
+# The dist folder is ready to be deployed
+# You can use gh-pages package or deploy manually
+```
+
+## Project Structure
+
+```
+LSTM-Neural-Networks/
+├── src/
+│   ├── assets/
+│   │   ├── components/    # Reusable UI components
+│   │   └── pages/         # Page components
+│   └── App.tsx           # Main app component
+├── public/                # Static assets
+├── .github/
+│   └── workflows/        # GitHub Actions workflows
+└── vite.config.ts        # Vite configuration
+```
+
+## Technologies Used
+
+- **React 18** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool
+- **Tailwind CSS** - Styling
+- **Radix UI** - UI components
+- **React Router** - Routing
+
+## Environment Variables
+
+- `VITE_API_URL` - Backend API endpoint (default: `http://127.0.0.1:8000`)
+
+## Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).

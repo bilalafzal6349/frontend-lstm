@@ -1,170 +1,58 @@
-# Deployment Guide
+# GitHub Pages Deployment Guide
 
-This guide will help you deploy the frontend to Vercel and connect it to your Render backend.
+## Quick Setup
 
-## Prerequisites
+1. **Enable GitHub Pages:**
+   - Go to your repository → **Settings** → **Pages**
+   - Under "Source", select **GitHub Actions**
 
-- Backend deployed on Render (you should have the Render URL)
-- GitHub account (for connecting to Vercel)
-- Vercel account (free tier works)
+2. **Update Base Path (if needed):**
+   If your repository name is NOT `LSTM-Neural-Networks`, update `vite.config.ts`:
+   
+   ```typescript
+   base: process.env.GITHUB_PAGES === "true" ? "/YOUR-REPO-NAME/" : "/",
+   ```
 
-## Step 1: Get Your Render Backend URL
-
-1. Go to your Render dashboard
-2. Find your backend service
-3. Copy the service URL (e.g., `https://your-app-name.onrender.com`)
-4. Make sure your backend is running and accessible
-
-## Step 2: Deploy Frontend to Vercel
-
-### Option A: Deploy via Vercel Dashboard (Recommended)
-
-1. **Push your code to GitHub** (if not already):
+3. **Push to GitHub:**
    ```bash
    git add .
-   git commit -m "Prepare for Vercel deployment"
+   git commit -m "Setup GitHub Pages deployment"
    git push origin main
    ```
 
-2. **Go to Vercel Dashboard**:
-   - Visit [vercel.com](https://vercel.com)
-   - Sign in with GitHub
-   - Click "Add New Project"
-
-3. **Import your repository**:
-   - Select the repository containing `LSTM-Neural-Networks`
-   - Vercel will auto-detect it's a Vite project
-
-4. **Configure the project**:
-   - **Root Directory**: Set to `LSTM-Neural-Networks` (if your repo root is the parent folder)
-   - **Framework Preset**: Vite (should be auto-detected)
-   - **Build Command**: `npm run build` (default)
-   - **Output Directory**: `dist` (default)
-   - **Install Command**: `npm install` (default)
-
-5. **Add Environment Variable**:
-   - Click "Environment Variables"
-   - Add a new variable:
-     - **Name**: `VITE_API_URL`
-     - **Value**: Your Render backend URL (e.g., `https://your-app-name.onrender.com`)
-     - **Environment**: Production, Preview, Development (select all)
-   - Click "Save"
-
-6. **Deploy**:
-   - Click "Deploy"
-   - Wait for the build to complete
-   - Your app will be live at `https://your-project.vercel.app`
-
-### Option B: Deploy via Vercel CLI
-
-1. **Install Vercel CLI**:
-   ```bash
-   npm i -g vercel
-   ```
-
-2. **Login to Vercel**:
-   ```bash
-   vercel login
-   ```
-
-3. **Navigate to frontend directory**:
-   ```bash
-   cd LSTM-Neural-Networks
-   ```
-
-4. **Deploy**:
-   ```bash
-   vercel
-   ```
-
-5. **Add environment variable**:
-   ```bash
-   vercel env add VITE_API_URL
-   # Enter your Render backend URL when prompted
-   ```
-
-6. **Redeploy with environment variable**:
-   ```bash
-   vercel --prod
-   ```
-
-## Step 3: Verify Deployment
-
-1. **Test the frontend**:
-   - Visit your Vercel deployment URL
-   - Open browser developer tools (F12)
-   - Go to Network tab
-   - Type some text in the input field
-   - Verify that requests are being made to your Render backend URL
-
-2. **Check for CORS issues**:
-   - If you see CORS errors, verify your Render backend has CORS enabled for your Vercel domain
-   - Your backend already has `allow_origins=["*"]` which should work, but you can restrict it to your Vercel domain for better security
-
-## Step 4: Update Backend CORS (Optional but Recommended)
-
-For better security, update your Render backend to only allow your Vercel domain:
-
-1. Edit `backend/app.py`:
-   ```python
-   app.add_middleware(
-       CORSMiddleware,
-       allow_origins=[
-           "https://your-project.vercel.app",
-           "http://localhost:5173",  # For local development
-       ],
-       allow_methods=["*"],
-       allow_headers=["*"]
-   )
-   ```
-
-2. Redeploy your Render backend
+4. **Wait for Deployment:**
+   - Go to **Actions** tab in your repository
+   - Wait for the workflow to complete
+   - Your site will be live at: `https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/`
 
 ## Troubleshooting
 
-### Issue: Frontend can't connect to backend
+### Build Fails
+- Check that all dependencies are in `package.json`
+- Ensure Node.js version is 20 or higher
+- Check the Actions logs for specific errors
 
-**Solution**: 
-- Verify `VITE_API_URL` is set correctly in Vercel environment variables
-- Check that your Render backend is running and accessible
-- Verify CORS settings in your backend
+### 404 Errors on GitHub Pages
+- Verify the base path in `vite.config.ts` matches your repository name
+- Ensure the workflow completed successfully
+- Clear browser cache and try again
 
-### Issue: Build fails on Vercel
+### Environment Variables
+- GitHub Pages doesn't support server-side environment variables
+- For client-side variables, use `VITE_` prefix
+- Update API endpoints to use absolute URLs in production
 
-**Solution**:
-- Check build logs in Vercel dashboard
-- Ensure all dependencies are in `package.json`
-- Verify Node.js version compatibility (Vercel uses Node 18+ by default)
+## Manual Deployment
 
-### Issue: Environment variable not working
+If you prefer to deploy manually:
 
-**Solution**:
-- Environment variables starting with `VITE_` are only available at build time
-- After adding/updating `VITE_API_URL`, you must redeploy
-- Clear browser cache if testing locally
-
-## Local Development
-
-For local development, create a `.env` file in `LSTM-Neural-Networks/`:
-
-```env
-VITE_API_URL=http://127.0.0.1:8000
-```
-
-Then run:
 ```bash
-npm run dev
+# Install gh-pages package
+npm install --save-dev gh-pages
+
+# Add to package.json scripts:
+"deploy": "npm run build:gh-pages && gh-pages -d dist"
+
+# Deploy
+npm run deploy
 ```
-
-## Continuous Deployment
-
-Vercel automatically deploys on every push to your main branch. Each deployment gets a unique preview URL, and production deployments go to your main domain.
-
-## Support
-
-If you encounter issues:
-1. Check Vercel deployment logs
-2. Check Render backend logs
-3. Verify environment variables are set correctly
-4. Test backend endpoint directly: `https://your-render-url.onrender.com/predict?text=hello`
-
